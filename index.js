@@ -7,9 +7,9 @@ app.use(express.urlencoded({
     extended: false
 }));
 
-// app.listen(PORT, () => {
-//     console.log('Server Started on PORT 3000');
-// })
+app.listen(PORT, () => {
+    console.log('Server Started on PORT 3000');
+})
 
 db.sequelize.sync()
     .then((result) => {
@@ -24,48 +24,48 @@ db.sequelize.sync()
 app.post('/buku', async (req, res) => {
     const data = req.body;
     try{
-        const Buku = await db.Buku.create(data);
-        res.send(Buku);
+        const buku = await db.Buku.create(data);
+        res.send(buku);
     } catch (err) {
         res.send(err);
     }
 });
 
-app.get('/Buku', async (req, res) => {
+app.get('/buku', async (req, res) => {
     try{
-        const Buku = await db.Buku.findAll();
-        res.send(Buku);
+        const buku = await db.Buku.findAll();
+        res.send(buku);
     } catch (err) {
         res.send(err);
     }
 });
 
-app.put('/Buku/:id', async (req, res) => {
+app.put('/buku/:id', async (req, res) => {
     const id = req.params.id;
     const data = req.body;
     try{
-        const Buku = await db.Buku.findByPk(id);
-        if (!Buku) {
+        const buku = await db.Buku.findByPk(id);
+        if (!buku) {
             return res.status(404).send({message: 'Buku tidak ditemukan'});
         }
 
-        await Buku.update(data);
-        res.send({message: 'Buku berhasil diupdate', Buku});
+        await buku.update(data);
+        res.send({message: 'Buku berhasil diupdate', buku});
     } catch (err) {
         res.status(500).send(err);
     }
 });
 
-app.delete('/Buku/:id', async (req, res) => {
+app.delete('/buku/:id', async (req, res) => {
     const id = req.params.id;
     try{
-        const Buku = await db.Buku.findByPk(id);
-        if (!Buku) {
+        const buku = await db.Buku.findByPk(id);
+        if (!buku) {
             return res.status(404).send({message: 'Buku tidak ditemukan'});
         }
 
-        await Buku.destroy();
-        res.send({message: 'Buku berhasil dihapus', Buku});
+        await buku.destroy();
+        res.send({message: 'Buku berhasil dihapus', buku});
     } catch (err) {
         res.status(500).send(err);
     }
